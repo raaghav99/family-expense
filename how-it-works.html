@@ -93,10 +93,26 @@ section{padding:clamp(64px,10vw,128px) var(--pad)}
 .match{border-radius:28px;background:var(--page);aspect-ratio:540/1072;display:grid;place-content:center;text-align:center;gap:10px;padding:26px;color:var(--ink)}
 .match b{font:600 clamp(2rem,9vw,2.9rem)/1.2 Mukta;font-variant-numeric:tabular-nums;color:var(--cloth);white-space:nowrap}
 .match small{font-size:1rem;color:var(--soft)}
-/* facts */
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:44px}
-.facts ul{list-style:none;margin:14px 0 0;padding:0}
-.facts li{padding:12px 0;border-top:1px solid var(--rule)}
+/* idea, features, safety, limits */
+.idea .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,5vw,72px);margin-top:28px}
+.idea p{font-size:1.15rem;margin:0}.idea{padding-bottom:0}
+.feat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px);margin:36px 0 0}
+.feat dl div{border-top:2px solid var(--cloth);padding:16px 0 34px}
+.feat dt{font-weight:600;font-size:1.25rem;line-height:1.35}.feat dd{margin:6px 0 0;color:var(--soft)}
+.safe{background:var(--sheet);border-block:1px solid var(--rule)}
+.who{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:clamp(24px,5vw,72px);margin-top:28px;align-items:start}
+.ask{display:grid;gap:10px}
+.ask button{font:inherit;text-align:left;line-height:1.35;background:none;color:var(--ink);border:2px solid var(--rule);border-radius:12px;padding:12px 18px;min-height:52px;cursor:pointer}
+.ask button:hover{border-color:var(--cloth)}.ask button[aria-pressed=true]{background:var(--cloth);border-color:var(--cloth);color:#fff;font-weight:600}
+.answer{min-height:330px;background:var(--page);border-radius:14px;padding:clamp(20px,4vw,36px)}
+.answer h3{font:400 clamp(1.6rem,3.4vw,2.2rem)/1.2 Rozha,Georgia,serif;margin:14px 0 12px}
+.answer .but{color:var(--owe);margin:0}
+.answer svg{display:block;fill:var(--cloth)}.answer circle{fill:#fff}.answer path{fill:none;stroke:var(--cloth);stroke-width:10}.answer .slot{stroke:#fff;stroke-width:6}
+.shut .bow{animation:shut .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes shut{from{transform:translateY(-18px)}}
+.checked{margin-top:clamp(40px,6vw,72px)}.checked ul,.weak ul{list-style:none;margin:14px 0 0;padding:0}
+.checked li,.weak li{padding:14px 0;border-top:1px solid var(--rule);max-width:74ch}
+.weak ul{margin-top:28px}
 /* back cover */
 .back{background:var(--cloth);color:#fff}
 .back .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);margin-top:36px}
@@ -108,7 +124,8 @@ footer{background:var(--binding);color:#fff;padding:28px var(--pad);font-size:1r
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 [hidden]{display:none!important}
 @media(max-width:860px){
- .cover .two,.facts,.back .two{grid-template-columns:1fr}
+ .cover .two,.idea .cols,.who,.back .two{grid-template-columns:1fr}
+ .feat dl{grid-template-columns:1fr}.feat dl div{padding-bottom:20px}.answer{min-height:0}
  .cover .words{padding-bottom:0}.cover .phone{width:min(78%,300px);margin-bottom:-90px}
  .quiet{margin-left:0;display:table}
  .walk{grid-template-columns:1fr}.stick{display:none}
@@ -119,6 +136,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
  .person{min-height:0;padding-bottom:12px}
  .acts button{flex:1 1 100%}
 }
+@media(min-width:620px) and (max-width:860px){.feat dl{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.name span{display:none}.match{padding:12px}}
 @media(max-width:860px){.acts button{padding:9px 14px;min-height:46px}.acts{gap:9px}}
 .reach{position:fixed;inset:auto 0 0 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sheet);border-top:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:1rem;line-height:1.3}
@@ -140,6 +158,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
       <a class="btn" href="#download" data-t="get">Get the app</a> <a class="quiet" href="#try" data-t="see">See how it works</a></div>
     <div class="phone"><img src="assets/home.webp" width="540" height="1072" alt="Home page of the app: Bela owes you ₹8,546.85, Chetan owes you ₹7,853.49, and the latest entries"></div>
   </div></div></section>
+
+<section class="idea"><div class="in"><h2 data-t="idH">The idea</h2><div class="cols"><p data-t="id1">In most families somebody pays, somebody else shares it, and at the end of the month nobody remembers. A notebook lies at home, a chat gets long, and an online service wants an account and keeps your numbers.</p><p data-t="id2">Family Expense is the notebook, but on every phone at once. There is no company in the middle and no main person: every phone has the same book, and everyone in the family has the same rights.</p></div></div></section>
 
 <section id="try"><div class="in">
   <h2 data-t="tryH">Write it once. Every phone knows.</h2>
@@ -172,20 +192,26 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   </div></div></div></div>
 </div></section>
 
-<section><div class="in"><h2 data-t="factH">What it does today, and what comes later</h2>
-  <div class="facts">
-    <div><h3 data-t="nowH">Works today</h3><ul>
-      <li data-t="n1">Splitting, balances, repayments and closing a month</li>
-      <li data-t="n2">Personal entries stay on your own phone</li>
-      <li data-t="n3">Google Pay screenshots and Excel files</li>
-      <li data-t="n4">A backup file with your own password. Keep it in your Google Drive or wherever you like</li>
-      <li data-t="n6">A new phone after a lost one: your family says yes and the shared entries are back. Personal ones come from your backup file</li>
-      <li data-t="n5">English, Hindi and Marathi</li></ul></div>
-    <div><h3 data-t="laterH">Not yet</h3><ul>
-      <li data-t="l1">Sign in with Google, with a weekly backup by itself</li>
-      <li data-t="l3">Bank statements as PDF</li>
-      <li data-t="l4">iPhone</li></ul></div>
-  </div></div></section>
+<section class="feat"><div class="in"><h2 data-t="ftH">What it can do</h2>
+  <dl>
+    <div><dt data-t="f1h">Split a purchase</dt><dd data-t="f1p">Choose who paid and who shares it. The balance is right to the paisa, on every phone.</dd></div>
+    <div><dt data-t="f2h">Settle up</dt><dd data-t="f2p">Record a repayment and close the month. A closed month can only be changed after somebody reopens it, and everybody sees who did.</dd></div>
+    <div><dt data-t="f3h">Keep it to yourself</dt><dd data-t="f3p">An entry only for you never leaves your phone.</dd></div>
+    <div><dt data-t="f4h">Read a payment screenshot</dt><dd data-t="f4p">Share a Google Pay screenshot with the app. It is read on your phone, not on a server.</dd></div>
+    <div><dt data-t="f5h">Excel in and out</dt><dd data-t="f5p">Bring in an old list, or take everything out again. It is your data.</dd></div>
+    <div><dt data-t="f6h">Bills that repeat</dt><dd data-t="f6p">Rent, internet or a card bill: enter it once, the app remembers it every month.</dd></div>
+    <div><dt data-t="f7h">See where it went</dt><dd data-t="f7p">Your own share by category and month.</dd></div>
+    <div><dt data-t="f8h">A new phone</dt><dd data-t="f8p">Phone lost? One person in the family says yes, and the shared entries are back. Personal ones come from your backup file.</dd></div>
+    <div><dt data-t="f9h">Your language</dt><dd data-t="f9p">English, Hindi and Marathi.</dd></div>
+  </dl></div></section>
+
+<section class="safe" id="safe"><div class="in"><h2 data-t="seH">Who could get in?</h2><p data-t="seP" style="margin-top:16px">This is about your money, so ask the uncomfortable questions. Choose somebody.</p>
+  <div class="who"><div class="ask" role="group" aria-labelledby="whoL"><span id="whoL" hidden>Who</span><button type="button" data-w="0" aria-pressed="false" data-t="w0">A stranger on your Wi-Fi</button><button type="button" data-w="1" aria-pressed="false" data-t="w1">Somebody the family removed</button><button type="button" data-w="2" aria-pressed="false" data-t="w2">Whoever finds your backup file</button><button type="button" data-w="3" aria-pressed="false" data-t="w3">Whoever picks up your phone</button><button type="button" data-w="4" aria-pressed="false" data-t="w4">The people who made the app</button></div>
+   <div class="answer" id="answer" aria-live="polite"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><path class="bow" d="M38 56V40a22 22 0 0 1 44 0v16"/><rect x="26" y="54" width="68" height="52" rx="9"/><circle cx="60" cy="76" r="7"/><path class="slot" d="M60 80v12"/></svg><h3 id="a1"></h3><p id="a2"></p><p id="a3" class="but"></p></div></div>
+  <div class="checked"><h3 data-t="ckH">How we checked it</h3><ul><li data-t="c1">A separate reviewer attacked the app: as a stranger, as a removed member, with a changed app and with a stolen file. @@FOUND weak spots were found before release. Each was repaired and has its own test now.</li><li data-t="c2">@@TESTS automatic tests, and hundreds of made-up families whose phones meet in random order. Everybody must end up with the same balance.</li><li data-t="c3">We put mistakes into a copy on purpose, to see whether the tests notice them.</li><li data-t="c4">All @@PACKAGES building blocks the app uses were compared with the public list of known security holes: none on it.</li><li data-t="c5">Reviewers and testers were AI agents led by a developer. No outside security company has checked the app.</li></ul></div>
+</div></section>
+
+<section class="weak"><div class="in"><h2 data-t="wkH">What it cannot do yet</h2><p data-t="wkP" style="margin-top:16px">Better you read it here than find out later.</p><ul><li data-t="k1">Phones update each other only on the same Wi-Fi, with the app open on both.</li><li data-t="k2">No automatic backup yet. You save the backup file yourself; the app reminds you every week. Without it, personal entries are gone with the phone.</li><li data-t="k3">No sign-in with Google yet.</li><li data-t="k4">Whoever is removed keeps what was already on their phone.</li><li data-t="k5">A removed person with a changed app could slip older-looking entries to a phone that has not heard of the removal. They would carry that person’s own name.</li><li data-t="k6">A PIN of 4 digits is short. Use the fingerprint, and keep the lock of your phone switched on.</li><li data-t="k7">No bank statements as PDF, and no iPhone.</li></ul></div></section>
 
 <section class="back" id="download"><div class="in"><h2 data-t="dlH">Get the app</h2>
   <div class="two"><div>
@@ -204,12 +230,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <div class="reach" id="reach" hidden><span data-t="bar">Free, no account, no ads</span><a class="btn" href="#download" data-t="get2">Download</a></div>
 <footer><div class="in"><span data-t="foot">Family Expense for Android</span><a href="https://github.com/raaghav99/family-expense/releases" data-t="all">All versions on GitHub</a></div></footer>
 <script>
-const hi={get2:'डाउनलोड',n6:'फ़ोन खो जाए तो नया फ़ोन: परिवार हाँ कहता है और साझा एंट्री वापस आ जाती हैं। निजी एंट्री आपकी बैकअप फ़ाइल से आती हैं',bar:'मुफ़्त, बिना खाते, बिना विज्ञापन',app:'Family Expense',h1:'किसने दिया, किसका हिस्सा, किसे देना है',lead:'पूरे परिवार का एक ही बहीखाता। हर कोई अपने फ़ोन पर लिखता है, और घर पर फ़ोन एक-दूसरे को अपडेट कर देते हैं।',get:'ऐप लें',see:'देखें कैसे चलता है',
+const hi={idH:'क्या है यह',id1:'ज़्यादातर घरों में कोई पैसे देता है, कोई और उसमें हिस्सेदार होता है, और महीने के आख़िर में किसी को याद नहीं रहता। कॉपी घर पर रह जाती है, चैट लंबी हो जाती है, और ऑनलाइन सेवा को खाता चाहिए और आपके आँकड़े उसके पास रहते हैं।',id2:'Family Expense वही कॉपी है, पर एक साथ हर फ़ोन पर। बीच में कोई कंपनी नहीं, और कोई मुखिया नहीं: हर फ़ोन में वही बहीखाता है, और परिवार में सबके अधिकार बराबर हैं।',ftH:'यह क्या-क्या करता है',f1h:'खर्च बाँटना',f1p:'चुनें किसने दिया और कौन-कौन हिस्सेदार है। हिसाब हर फ़ोन पर पैसे तक सही।',f2h:'हिसाब चुकाना',f2p:'लौटाए पैसे लिखें और महीना बंद करें। बंद महीना दोबारा खोलने पर ही बदलता है, और सबको दिखता है कि किसने खोला।',f3h:'निजी रखना',f3p:'सिर्फ़ आपके लिए लिखी एंट्री आपके फ़ोन से बाहर नहीं जाती।',f4h:'पेमेंट का स्क्रीनशॉट पढ़ना',f4p:'Google Pay का स्क्रीनशॉट ऐप को शेयर करें। वह आपके फ़ोन पर ही पढ़ा जाता है, किसी सर्वर पर नहीं।',f5h:'Excel से लाना और भेजना',f5p:'पुरानी सूची अंदर लाएँ, या सब कुछ बाहर ले जाएँ। डेटा आपका है।',f6h:'हर महीने के बिल',f6p:'किराया, इंटरनेट या कार्ड का बिल: एक बार लिखें, ऐप हर महीने याद रखता है।',f7h:'पैसा कहाँ गया',f7p:'आपका अपना हिस्सा, श्रेणी और महीने के हिसाब से।',f8h:'नया फ़ोन',f8p:'फ़ोन खो गया? परिवार का एक व्यक्ति हाँ कहता है और साझा एंट्री वापस। निजी एंट्री आपकी बैकअप फ़ाइल से आती हैं।',f9h:'आपकी भाषा',f9p:'अंग्रेज़ी, हिन्दी और मराठी।',seH:'कौन अंदर आ सकता है?',seP:'बात आपके पैसे की है, तो मुश्किल सवाल पूछिए। किसी एक को चुनें।',w0:'आपके वाई-फ़ाई पर कोई अजनबी',w1:'जिसे परिवार ने हटा दिया',w2:'जिसे आपकी बैकअप फ़ाइल मिल जाए',w3:'जो आपका फ़ोन उठा ले',w4:'ऐप बनाने वाले',ckH:'हमने इसे कैसे जाँचा',c1:'एक अलग समीक्षक ने ऐप पर हमला करके देखा: अजनबी बनकर, हटाए गए सदस्य बनकर, बदले हुए ऐप से और चोरी की फ़ाइल से। रिलीज़ से पहले @@FOUND कमज़ोर जगहें मिलीं। हर एक ठीक की गई और अब उसका अपना टेस्ट है।',c2:'@@TESTS अपने-आप चलने वाले टेस्ट, और सैकड़ों काल्पनिक परिवार जिनके फ़ोन किसी भी क्रम में मिलते हैं। अंत में सबका हिसाब एक जैसा होना चाहिए।',c3:'हमने एक कॉपी में जानबूझकर ग़लतियाँ डालीं, यह देखने के लिए कि टेस्ट उन्हें पकड़ते हैं या नहीं।',c4:'ऐप में इस्तेमाल हुए सभी @@PACKAGES पुर्ज़ों को सुरक्षा कमियों की सार्वजनिक सूची से मिलाया गया: कोई भी उसमें नहीं है।',c5:'समीक्षक और टेस्टर एक डेवलपर के निर्देशन में काम करने वाले AI एजेंट थे। किसी बाहरी सुरक्षा कंपनी ने ऐप की जाँच नहीं की है।',wkH:'अभी क्या नहीं हो सकता',wkP:'बाद में पता चलने से अच्छा है कि यहीं पढ़ लें।',k1:'फ़ोन एक-दूसरे को तभी अपडेट करते हैं जब दोनों एक ही वाई-फ़ाई पर हों और दोनों में ऐप खुला हो।',k2:'अभी अपने-आप बैकअप नहीं होता। बैकअप फ़ाइल आप ख़ुद सेव करते हैं; ऐप हर हफ़्ते याद दिलाता है। उसके बिना फ़ोन के साथ निजी एंट्री भी चली जाती हैं।',k3:'अभी Google से साइन इन नहीं है।',k4:'जिसे हटाया गया, उसके फ़ोन पर जो पहले से था वह उसके पास रहता है।',k5:'हटाया गया व्यक्ति बदले हुए ऐप से ऐसे फ़ोन को पुरानी दिखने वाली एंट्री दे सकता है जिसे हटाने की ख़बर नहीं मिली। उन पर उसी का नाम होगा।',k6:'4 अंकों का पिन छोटा होता है। फ़िंगरप्रिंट इस्तेमाल करें, और फ़ोन का अपना लॉक चालू रखें।',k7:'बैंक स्टेटमेंट की PDF नहीं, और iPhone नहीं।',
+get2:'डाउनलोड',bar:'मुफ़्त, बिना खाते, बिना विज्ञापन',app:'Family Expense',h1:'किसने दिया, किसका हिस्सा, किसे देना है',lead:'पूरे परिवार का एक ही बहीखाता। हर कोई अपने फ़ोन पर लिखता है, और घर पर फ़ोन एक-दूसरे को अपडेट कर देते हैं।',get:'ऐप लें',see:'देखें कैसे चलता है',
 tryH:'एक बार लिखें। हर फ़ोन जान जाए।',tryP:'एक परिवार के तीन फ़ोन। किसी खर्च पर टैप करें और देखें क्या होता है।',say0:'अभी किसी को किसी का कुछ नहीं देना।',a0:'आशा सबके लिए किराना लाई, ₹300',a1:'बेला ने सबका बिजली बिल भरा, ₹1,200',a2:'चेतन ने आशा के साथ खाने का बिल दिया, ₹640',a3:'आशा ने अपने लिए कुछ खरीदा, ₹500',again:'फिर से शुरू करें',
 howH:'पहले टैप से महीने के हिसाब तक',s1h:'पिन और फ़िंगरप्रिंट लगाएँ',s1p:'मोबाइल नंबर या ईमेल लिखें और 4 अंकों का पिन चुनें। इसके बाद एक छूने से ऐप खुलता है।',s2h:'परिवार को जोड़ें',s2p:'वे आपके फ़ोन का कोड स्कैन करते हैं। दोनों फ़ोन पर एक ही नंबर दिखता है, आप हाँ कहते हैं, बस। कोई अपने आप अंदर नहीं आ सकता।',s3h:'खर्च लिखें, या स्क्रीनशॉट शेयर करें',s3p:'रकम लिखें, या Google Pay का स्क्रीनशॉट शेयर करें। ऐप उसे आपके फ़ोन पर ही पढ़ता है, और सेव होने से पहले आप सूची देख लेते हैं।',s4h:'फ़ोन एक-दूसरे को अपडेट करते हैं',s4p:'जब दोनों एक ही वाई-फ़ाई पर हों और ऐप खुला हो, तो नई एंट्री आपस में बाँट लेते हैं। सीधे और एन्क्रिप्टेड, बीच में कोई सर्वर नहीं।',s5h:'देखें पैसा कहाँ गया, और हिसाब चुकाएँ',s5p:'श्रेणी और महीने के हिसाब से आपका अपना हिस्सा। कोई पैसे लौटाए तो लिख दें, हिसाब बराबर।',
-mBoth:'दोनों फ़ोन पर',mSame:'एक ही नंबर है? तो हाँ कहें।',factH:'आज क्या चलता है, और आगे क्या आएगा',nowH:'आज चलता है',n1:'हिस्सा बाँटना, बकाया, लौटाए पैसे और महीना बंद करना',n2:'निजी एंट्री सिर्फ़ आपके फ़ोन पर रहती हैं',n3:'Google Pay स्क्रीनशॉट और Excel फ़ाइलें',n4:'आपके अपने पासवर्ड वाली बैकअप फ़ाइल। उसे अपने Google Drive में या जहाँ चाहें रखें',n5:'अंग्रेज़ी, हिन्दी और मराठी',laterH:'अभी नहीं',l1:'Google से साइन इन, और अपने-आप हर हफ़्ते बैकअप',l3:'बैंक स्टेटमेंट की PDF',l4:'iPhone',
+mBoth:'दोनों फ़ोन पर',mSame:'एक ही नंबर है? तो हाँ कहें।',
 dlH:'ऐप लें',ios:'यह ऐप Android फ़ोन के लिए है। इंस्टॉल करने के लिए यह पेज Android फ़ोन पर खोलें।',dl:'Android के लिए डाउनलोड करें (SIZE MB)',need:'Android 8 या नया। फ़ाइल सीधे GitHub से आती है।',old:'इंस्टॉल नहीं हो रहा? पुराने फ़ोन वाली फ़ाइल लें।',insH:'इंस्टॉल कैसे करें',i1:'बटन दबाएँ और डाउनलोड पूरा होने दें।',i2:'डाउनलोड हुई फ़ाइल खोलें।',i3:'Android एक बार पूछता है कि ब्राउज़र ऐप इंस्टॉल कर सकता है या नहीं। अनुमति दें।',i4:'अगर Google Play Protect पूछे, तो इसलिए कि ऐप Play Store से नहीं आया। आगे बढ़ना है या नहीं, यह आप तय करें।',i5:'Family Expense खोलें, अपना पिन चुनें और पहला खर्च लिखें।',foot:'Family Expense, Android के लिए',all:'GitHub पर सभी संस्करण'};
 const en={};document.querySelectorAll('[data-t]').forEach(e=>en[e.dataset.t]=e.textContent);
+const A={"en": [["Sees that the app is there. Reads nothing.", "Everything between the phones is encrypted. To come in, someone has to scan the code on your phone, and you have to say yes to the same number on both.", "They can get in the way of updating while they are on your Wi-Fi."], ["Gets nothing new.", "Every phone checks who belongs to the family by itself. New entries of a removed person are refused.", "What was on their phone before stays there."], ["Sees unreadable data.", "The file is locked with your own password. We cannot open it either.", "A short or known password makes it easy. Choose a long one."], ["Sees a lock.", "Nothing is shown before your fingerprint or PIN. Screenshots are blocked and the app hides itself in the list of open apps.", "Somebody who knows your PIN gets in."], ["Get nothing.", "No account, no advertising, no statistics. The app contacts no address on the internet.", "So we cannot bring your data back for you either."]], "hi": [["देखता है कि ऐप है। पढ़ कुछ नहीं सकता।", "फ़ोनों के बीच सब कुछ एन्क्रिप्टेड है। अंदर आने के लिए आपके फ़ोन का कोड स्कैन करना पड़ता है, और दोनों फ़ोन पर एक ही नंबर देखकर आपको हाँ कहना पड़ता है।", "जब तक वह आपके वाई-फ़ाई पर है, अपडेट में रुकावट डाल सकता है।"], ["उसे नया कुछ नहीं मिलता।", "हर फ़ोन ख़ुद जाँचता है कि परिवार में कौन है। हटाए गए व्यक्ति की नई एंट्री नहीं ली जातीं।", "जो पहले से उसके फ़ोन पर था, वह वहीं रहता है।"], ["उसे कुछ पढ़ने लायक नहीं दिखता।", "फ़ाइल आपके अपने पासवर्ड से बंद है। हम भी उसे नहीं खोल सकते।", "छोटा या जाना-पहचाना पासवर्ड आसानी से टूटता है। लंबा चुनें।"], ["उसे ताला दिखता है।", "फ़िंगरप्रिंट या पिन से पहले कुछ नहीं दिखता। स्क्रीनशॉट बंद हैं, और खुले ऐप की सूची में भी सामग्री छिपी रहती है।", "जिसे आपका पिन पता है, वह अंदर आ जाता है।"], ["उन्हें कुछ नहीं मिलता।", "न खाता, न विज्ञापन, न आँकड़े जमा करना। ऐप इंटरनेट पर किसी पते से बात नहीं करता।", "इसलिए हम भी आपका डेटा वापस नहीं ला सकते।"]]};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lang='en';
 const W={en:{p:['Asha','Bela','Chetan'],i:['Groceries','Electricity','Dinner','Personal'],owes:n=>n+' owes you',owe:n=>'You owe '+n,even:'All even',
@@ -235,8 +263,11 @@ async function act(a){if(busy)return;busy=true;const my=turn,x=acts[a];last=a;ha
  if(my===turn){to.forEach(s=>has[s].push(a));draw(to)}busy=false}
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{touched=true;act(+b.dataset.act)});
 document.getElementById('again').onclick=()=>{touched=true;turn++;has=[[],[],[]];last=-1;draw()};
-let touched=false;
-function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='hi'?hi:en;document.querySelectorAll('[data-t]').forEach(e=>{if(e!==say)e.textContent=d[e.dataset.t]});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));draw();try{localStorage.setItem('fe-lang',l)}catch{}}
+let touched=false,who=-1;
+const ans=document.getElementById('answer');
+function tell(i,go){who=i;document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i));A[lang][i].forEach((x,n)=>document.getElementById('a'+(n+1)).textContent=x);if(go&&!calm){ans.classList.remove('shut');void ans.offsetWidth;ans.classList.add('shut')}}
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>tell(+b.dataset.w,true));
+function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='hi'?hi:en;document.querySelectorAll('[data-t]').forEach(e=>{if(e!==say)e.textContent=d[e.dataset.t]});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));draw();tell(who<0?0:who);try{localStorage.setItem('fe-lang',l)}catch{}}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 let first=null;try{first=localStorage.getItem('fe-lang')}catch{}
 setLang(first==='hi'||(!first&&/^hi\b/i.test(navigator.language))?'hi':'en');
