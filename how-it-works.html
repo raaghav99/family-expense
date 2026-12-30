@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Expense: how it works</title>
+<meta name="description" content="Record family expenses, split them fairly and see who owes whom. The phones update each other on your home Wi-Fi.">
+<meta property="og:title" content="Family Expense">
+<meta property="og:description" content="Who paid, who shares it, and who owes whom. See how it works and download the Android preview.">
+<meta property="og:image" content="https://raaghav99.github.io/family-expense/assets/share.png">
+<meta property="og:url" content="https://raaghav99.github.io/family-expense/how-it-works.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A32638">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rozha;src:url(assets/rozha-one-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC;font-display:swap}
+@font-face{font-family:Rozha;src:url(assets/rozha-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2022;font-display:swap}
+@font-face{font-family:Mukta;src:url(assets/mukta-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC;font-display:swap}
+@font-face{font-family:Mukta;src:url(assets/mukta-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2022;font-display:swap}
+@font-face{font-family:Mukta;font-weight:600;src:url(assets/mukta-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC;font-display:swap}
+@font-face{font-family:Mukta;font-weight:600;src:url(assets/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2022;font-display:swap}
+:root{--cloth:#A32638;--binding:#7A1524;--page:#F4F5F7;--sheet:#fff;--ink:#1B1D22;--soft:#565C67;--rule:#D9DEE8;--get:#14693C;--owe:#A3440A;--spine:clamp(26px,6vw,84px);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.6 Mukta,system-ui,sans-serif}
+h1,h2{font-family:Rozha,Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.9rem)}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+h3{font-size:1.3rem;line-height:1.3;font-weight:600;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid #F2B84B;outline-offset:3px;border-radius:6px}
+/* the binding: one thread sewn down the whole page while you read */
+.binding{position:fixed;inset:0 auto 0 0;width:var(--spine);background:var(--binding);z-index:5}
+.binding svg{position:absolute;right:0;top:0;width:12px;height:100%;overflow:visible}
+.binding line{stroke:#fff;stroke-width:4;stroke-dasharray:18 15}
+.binding .hole{stroke:#ffffff38;stroke-width:3;stroke-dasharray:3 30}
+main,footer{margin-left:var(--spine)}
+section{padding:clamp(64px,10vw,128px) var(--pad)}
+.in{max-width:1120px;margin:0 auto}
+/* cover */
+.cover{background:var(--cloth);color:#fff;padding-top:24px;padding-bottom:0;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.name{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.1rem}
+.name img{width:40px;height:40px;border-radius:9px;box-shadow:0 0 0 1px #ffffff66}
+.lang{display:flex;flex-shrink:0;border:1px solid #ffffff80;border-radius:9px;overflow:hidden}
+.lang button{font:inherit;font-size:1rem;line-height:1.4;color:#fff;background:none;border:0;padding:8px 14px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--cloth);font-weight:600}
+.cover .two{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,88px);align-items:end;padding-top:clamp(40px,7vw,88px)}
+.cover .words{align-self:center;padding-bottom:clamp(48px,8vw,104px)}
+.cover p{font-size:1.25rem;margin:24px 0 32px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:12px;font-weight:600;font-size:1.15rem;text-decoration:none;background:#fff;color:var(--cloth);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.quiet{display:inline-block;margin:14px 0 0 22px;color:#fff;text-underline-offset:5px}
+.phone{background:#15161A;border-radius:38px;padding:11px;box-shadow:0 30px 60px -20px #2b030a99}
+.phone img{display:block;width:100%;height:auto;border-radius:28px}
+.cover .phone{width:min(100%,330px);justify-self:center;margin-bottom:-120px;animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(180px)}}
+/* try it */
+.family{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px);margin-top:36px}
+.family::before{content:"";position:absolute;left:12%;right:12%;top:39px;height:4px;background:repeating-linear-gradient(90deg,var(--cloth) 0 18px,transparent 18px 32px)}
+.person{position:relative;background:var(--sheet);border:1px solid var(--rule);border-top:8px solid var(--cloth);border-radius:6px 6px 14px 14px;padding:14px 18px 18px;min-height:330px;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 38px;background-position:0 66px}
+.person h3{line-height:44px;margin:0 0 4px;background:var(--sheet)}
+.person ul{list-style:none;margin:0;padding:0}
+.person li{display:flex;justify-content:space-between;gap:10px;height:38px;line-height:38px;white-space:nowrap}
+.person li span:first-child{overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.own li{color:var(--soft);font-size:1rem}
+.get{color:var(--get)}.owe{color:var(--owe)}
+.even{color:var(--soft)}
+.fresh{animation:ink .9s}
+@keyframes ink{from{background:#FFE7A8}}
+.slip{position:absolute;z-index:3;top:20px;left:0;background:#FFF1D6;border:1px solid #D9B36A;border-radius:4px;padding:3px 12px;font-weight:600;white-space:nowrap;pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.acts button{font:inherit;text-align:left;line-height:1.35;background:var(--sheet);color:var(--ink);border:2px solid var(--cloth);border-radius:12px;padding:12px 18px;min-height:52px;cursor:pointer}
+.acts button:hover{background:#FBECEE}
+.acts button.plain{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:5px}
+.say{min-height:3.4em;margin-top:22px;font-size:1.15rem}
+/* steps */
+.steps{background:var(--sheet);border-block:1px solid var(--rule)}
+.walk{display:grid;grid-template-columns:1fr 330px;gap:clamp(40px,8vw,120px)}
+.walk ol{list-style:none;margin:32px 0 0;padding:0;counter-reset:s}
+.walk li{counter-increment:s;padding:clamp(28px,7vh,72px) 0;display:grid;grid-template-columns:64px 1fr;border-top:1px solid var(--rule)}
+.walk li::before{content:counter(s);font:400 2.6rem/1 Rozha,serif;color:var(--cloth)}
+.walk li p{margin:0;color:var(--soft)}
+.walk li .phone{display:none}
+.stick{position:sticky;top:max(24px,calc(50vh - 330px));align-self:start;margin-top:90px}
+.stack{display:grid}
+.stack>*{grid-area:1/1;opacity:0;transition:opacity .35s}
+.stack>.on{opacity:1}
+.match{border-radius:28px;background:var(--page);aspect-ratio:540/1072;display:grid;place-content:center;text-align:center;gap:10px;padding:26px;color:var(--ink)}
+.match b{font:600 clamp(2rem,9vw,2.9rem)/1.2 Mukta;font-variant-numeric:tabular-nums;color:var(--cloth);white-space:nowrap}
+.match small{font-size:1rem;color:var(--soft)}
+/* facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:44px}
+.facts ul{list-style:none;margin:14px 0 0;padding:0}
+.facts li{padding:12px 0;border-top:1px solid var(--rule)}
+/* back cover */
+.back{background:var(--cloth);color:#fff}
+.back .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);margin-top:36px}
+.back ol{margin:0;padding-left:1.3em}.back li{padding:6px 0 6px 6px}
+.back .small{font-size:1rem;margin-top:18px}
+code{font:.9rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.iphone{background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px;margin:0 0 20px}
+footer{background:var(--binding);color:#fff;padding:28px var(--pad);font-size:1rem}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ .cover .two,.facts,.back .two{grid-template-columns:1fr}
+ .cover .words{padding-bottom:0}.cover .phone{width:min(78%,300px);margin-bottom:-90px}
+ .quiet{margin-left:0;display:table}
+ .walk{grid-template-columns:1fr}.stick{display:none}
+ .walk li{grid-template-columns:48px 1fr;padding:32px 0}
+ .walk li .phone{display:block;grid-column:1/-1;width:min(76%,280px);margin:24px auto 0}
+ .family{grid-template-columns:1fr;gap:14px;padding-left:26px}
+ .family::before{left:6px;right:auto;top:20px;bottom:20px;width:4px;height:auto;background:repeating-linear-gradient(var(--cloth) 0 18px,transparent 18px 32px)}
+ .person{min-height:0;padding-bottom:12px}
+ .acts button{flex:1 1 100%}
+}
+@media(max-width:380px){.name span{display:none}.match{padding:12px}}
+@media(max-width:860px){.acts button{padding:9px 14px;min-height:46px}.acts{gap:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="binding" aria-hidden="true"><svg><line class="hole" x1="0" x2="0" y1="8" y2="4000"/><line id="thread" x1="0" x2="0" y1="0" y2="200"/></svg></div>
+<main>
+<section class="cover"><div class="in">
+  <div class="bar"><div class="name"><img src="assets/icon.png" alt="" width="40" height="40"><span data-t="app">Family Expense</span></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button></div></div>
+  <div class="two">
+    <div class="words"><h1 data-t="h1">Who paid, who shares it, who owes whom</h1>
+      <p data-t="lead">One account book for the whole family. Everyone writes on their own phone, and the phones keep each other up to date at home.</p>
+      <a class="btn" href="#download" data-t="get">Get the app</a> <a class="quiet" href="#try" data-t="see">See how it works</a></div>
+    <div class="phone"><img src="assets/home.webp" width="540" height="1072" alt="Home page of the app: Bela owes you ₹8,546.85, Chetan owes you ₹7,853.49, and the latest entries"></div>
+  </div></div></section>
+
+<section id="try"><div class="in">
+  <h2 data-t="tryH">Write it once. Every phone knows.</h2>
+  <p data-t="tryP" style="margin-top:16px">Three phones of one family. Tap a purchase and watch what happens.</p>
+  <div class="acts">
+    <button type="button" data-act="0" data-t="a0">Asha buys groceries for all, ₹300</button>
+    <button type="button" data-act="1" data-t="a1">Bela pays the electricity for all, ₹1,200</button>
+    <button type="button" data-act="2" data-t="a2">Chetan pays a dinner with Asha, ₹640</button>
+    <button type="button" data-act="3" data-t="a3">Asha buys something for herself, ₹500</button>
+    <button type="button" class="plain" id="again" data-t="again">Start again</button>
+  </div>
+  <div class="family" id="family"></div>
+  <p class="say" id="say" aria-live="polite" data-t="say0">Nobody owes anybody anything yet.</p>
+</div></section>
+
+<section class="steps"><div class="in"><h2 data-t="howH">From the first tap to a settled month</h2>
+  <div class="walk"><ol id="walk">
+    <li data-pic="pin"><div><h3 data-t="s1h">Set a PIN and your fingerprint</h3><p data-t="s1p">Type your mobile number or email and choose a 4-digit PIN. From then on one touch opens the app.</p></div></li>
+    <li data-pic="match"><div><h3 data-t="s2h">Bring in your family</h3><p data-t="s2p">They scan a code on your phone. Both phones show the same number, you say yes, done. Nobody can walk in by themselves.</p></div></li>
+    <li data-pic="payments"><div><h3 data-t="s3h">Enter a purchase, or share a screenshot</h3><p data-t="s3p">Type the amount, or share a Google Pay screenshot. The app reads it on your phone, and you check the list before anything is saved.</p></div></li>
+    <li data-pic="home"><div><h3 data-t="s4h">The phones update each other</h3><p data-t="s4p">When both are on the same Wi-Fi with the app open, they exchange what is new. Directly and encrypted, without a server in between.</p></div></li>
+    <li data-pic="statistics"><div><h3 data-t="s5h">See where the money went, and settle</h3><p data-t="s5p">Your own share by category and month. When somebody pays you back, record it and the balance is even again.</p></div></li>
+  </ol>
+  <div class="stick" aria-hidden="true"><div class="phone"><div class="stack" id="stack">
+    <img data-p="pin" class="on" src="assets/pin.webp" alt="" width="540" height="1072">
+    <div data-p="match" class="match"><small data-t="mBoth">Both phones show</small><b>482 159</b><small data-t="mSame">Same number? Then say yes.</small></div>
+    <img data-p="payments" src="assets/payments.webp" alt="" width="540" height="1072" loading="lazy">
+    <img data-p="home" src="assets/home.webp" alt="" width="540" height="1072">
+    <img data-p="statistics" src="assets/statistics.webp" alt="" width="540" height="1072" loading="lazy">
+  </div></div></div></div>
+</div></section>
+
+<section><div class="in"><h2 data-t="factH">What to know before you try it</h2>
+  <div class="facts">
+    <div><h3 data-t="nowH">Works today</h3><ul>
+      <li data-t="n1">Splitting, balances, repayments and closing a month</li>
+      <li data-t="n2">Personal entries stay on your own phone</li>
+      <li data-t="n3">Google Pay screenshots and Excel files</li>
+      <li data-t="n4">A backup file that only your recovery code can open</li>
+      <li data-t="n5">English, Hindi and Marathi</li></ul></div>
+    <div><h3 data-t="laterH">Not yet</h3><ul>
+      <li data-t="l1">Sign in with Google, and a weekly backup to your own Google Drive</li>
+      <li data-t="l2">A new phone after a lost one, with a yes from your family</li>
+      <li data-t="l3">Bank statements as PDF</li>
+      <li data-t="l4">iPhone</li>
+      <li data-t="l5">This is an early preview. Use it with a few entries: the finished app will start empty.</li></ul></div>
+  </div></div></section>
+
+<section class="back" id="download"><div class="in"><h2 data-t="dlH">Download the preview</h2>
+  <div class="two"><div>
+    <p class="iphone" id="iphone" hidden data-t="ios">This app is for Android phones. Open this page on an Android phone to install it.</p>
+    <a class="btn" id="dl" href="https://github.com/raaghav99/family-expense/releases/latest/download/FamilyExpense-Preview.apk" data-t="dl">Download for Android (44 MB)</a>
+    <p class="small" data-t="need">Android 8 or newer. The file comes straight from GitHub.</p>
+    <p class="small"><a href="https://github.com/raaghav99/family-expense/releases/latest/download/FamilyExpense-Preview-old-phones.apk" data-t="old">Does it not install? Take the file for older phones.</a></p>
+  </div><div><h3 data-t="insH">How to install it</h3><ol>
+    <li data-t="i1">Tap the button and wait for the download to finish.</li>
+    <li data-t="i2">Open the downloaded file.</li>
+    <li data-t="i3">Android asks once whether your browser may install apps. Allow it.</li>
+    <li data-t="i4">If Google Play Protect asks, that is because the app does not come from the Play Store. You decide whether to go on.</li>
+    <li data-t="i5">Open Family Expense Preview and choose “Show an example family” to look around.</li></ol></div></div>
+</div></section>
+</main>
+<footer><div class="in"><span data-t="foot">Family Expense, preview for Android</span><a href="https://github.com/raaghav99/family-expense/releases" data-t="all">All versions on GitHub</a></div></footer>
+<script>
+const hi={app:'Family Expense',h1:'किसने दिया, किसका हिस्सा, किसे देना है',lead:'पूरे परिवार का एक ही बहीखाता। हर कोई अपने फ़ोन पर लिखता है, और घर पर फ़ोन एक-दूसरे को अपडेट कर देते हैं।',get:'ऐप लें',see:'देखें कैसे चलता है',
+tryH:'एक बार लिखें। हर फ़ोन जान जाए।',tryP:'एक परिवार के तीन फ़ोन। किसी खर्च पर टैप करें और देखें क्या होता है।',say0:'अभी किसी को किसी का कुछ नहीं देना।',a0:'आशा सबके लिए किराना लाई, ₹300',a1:'बेला ने सबका बिजली बिल भरा, ₹1,200',a2:'चेतन ने आशा के साथ खाने का बिल दिया, ₹640',a3:'आशा ने अपने लिए कुछ खरीदा, ₹500',again:'फिर से शुरू करें',
+howH:'पहले टैप से महीने के हिसाब तक',s1h:'पिन और फ़िंगरप्रिंट लगाएँ',s1p:'मोबाइल नंबर या ईमेल लिखें और 4 अंकों का पिन चुनें। इसके बाद एक छूने से ऐप खुलता है।',s2h:'परिवार को जोड़ें',s2p:'वे आपके फ़ोन का कोड स्कैन करते हैं। दोनों फ़ोन पर एक ही नंबर दिखता है, आप हाँ कहते हैं, बस। कोई अपने आप अंदर नहीं आ सकता।',s3h:'खर्च लिखें, या स्क्रीनशॉट शेयर करें',s3p:'रकम लिखें, या Google Pay का स्क्रीनशॉट शेयर करें। ऐप उसे आपके फ़ोन पर ही पढ़ता है, और सेव होने से पहले आप सूची देख लेते हैं।',s4h:'फ़ोन एक-दूसरे को अपडेट करते हैं',s4p:'जब दोनों एक ही वाई-फ़ाई पर हों और ऐप खुला हो, तो नई एंट्री आपस में बाँट लेते हैं। सीधे और एन्क्रिप्टेड, बीच में कोई सर्वर नहीं।',s5h:'देखें पैसा कहाँ गया, और हिसाब चुकाएँ',s5p:'श्रेणी और महीने के हिसाब से आपका अपना हिस्सा। कोई पैसे लौटाए तो लिख दें, हिसाब बराबर।',
+mBoth:'दोनों फ़ोन पर',mSame:'एक ही नंबर है? तो हाँ कहें।',factH:'आज़माने से पहले जान लें',nowH:'आज चलता है',n1:'हिस्सा बाँटना, बकाया, लौटाए पैसे और महीना बंद करना',n2:'निजी एंट्री सिर्फ़ आपके फ़ोन पर रहती हैं',n3:'Google Pay स्क्रीनशॉट और Excel फ़ाइलें',n4:'बैकअप फ़ाइल, जो सिर्फ़ आपके रिकवरी कोड से खुलती है',n5:'अंग्रेज़ी, हिन्दी और मराठी',laterH:'अभी नहीं',l1:'Google से लॉगिन, और हर हफ़्ते आपके अपने Google Drive में बैकअप',l2:'फ़ोन खोने पर परिवार की हाँ से नया फ़ोन',l3:'बैंक स्टेटमेंट की PDF',l4:'iPhone',l5:'यह शुरुआती प्रीव्यू है। कुछ ही एंट्री से आज़माएँ: तैयार ऐप खाली शुरू होगा।',
+dlH:'प्रीव्यू डाउनलोड करें',ios:'यह ऐप Android फ़ोन के लिए है। इंस्टॉल करने के लिए यह पेज Android फ़ोन पर खोलें।',dl:'Android के लिए डाउनलोड करें (44 MB)',need:'Android 8 या नया। फ़ाइल सीधे GitHub से आती है।',old:'इंस्टॉल नहीं हो रहा? पुराने फ़ोन वाली फ़ाइल लें।',insH:'इंस्टॉल कैसे करें',i1:'बटन दबाएँ और डाउनलोड पूरा होने दें।',i2:'डाउनलोड हुई फ़ाइल खोलें।',i3:'Android एक बार पूछता है कि ब्राउज़र ऐप इंस्टॉल कर सकता है या नहीं। अनुमति दें।',i4:'अगर Google Play Protect पूछे, तो इसलिए कि ऐप Play Store से नहीं आया। आगे बढ़ना है या नहीं, यह आप तय करें।',i5:'Family Expense Preview खोलें और “नमूना परिवार दिखाएँ” चुनकर देखें।',foot:'Family Expense, Android के लिए प्रीव्यू',all:'GitHub पर सभी संस्करण'};
+const en={};document.querySelectorAll('[data-t]').forEach(e=>en[e.dataset.t]=e.textContent);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='en';
+const W={en:{p:['Asha','Bela','Chetan'],i:['Groceries','Electricity','Dinner','Personal'],owes:n=>n+' owes you',owe:n=>'You owe '+n,even:'All even',
+ said:['Asha paid ₹300. Bela and Chetan each owe Asha ₹100.','Bela paid ₹1,200. Asha and Chetan each owe Bela ₹400.','Chetan paid ₹640 for two. Asha owes Chetan ₹320. It never reaches Bela’s phone.','Only for Asha. It stays on Asha’s phone, and nobody owes anything for it.'],sum:' What was owed before is counted in.'},
+hi:{p:['आशा','बेला','चेतन'],i:['किराना','बिजली','खाना','निजी'],owes:n=>n+' से लेना है',owe:n=>n+' को देना है',even:'हिसाब बराबर',
+ said:['आशा ने ₹300 दिए। बेला और चेतन, दोनों को आशा को ₹100 देने हैं।','बेला ने ₹1,200 दिए। आशा और चेतन, दोनों को बेला को ₹400 देने हैं।','चेतन ने दो लोगों के ₹640 दिए। आशा को चेतन को ₹320 देने हैं। यह बेला के फ़ोन तक जाता ही नहीं।','सिर्फ़ आशा के लिए। यह आशा के फ़ोन पर ही रहता है, और किसी को कुछ नहीं देना।'],sum:' पहले का बकाया भी जुड़ा है।'}};
+const acts=[{by:0,amt:300,share:[0,1,2]},{by:1,amt:1200,share:[0,1,2]},{by:2,amt:640,share:[0,2]},{by:0,amt:500,share:[0]}];
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+let has=[[],[],[]],last=-1,busy=false,turn=0;
+const fam=document.getElementById('family'),say=document.getElementById('say');
+function owed(me){const b=[0,0,0];for(const a of has[me]){const x=acts[a],part=x.amt/x.share.length;if(x.by===me)x.share.forEach(s=>{if(s!==me)b[s]+=part});else if(x.share.includes(me))b[x.by]-=part}return b}
+function draw(fresh=[]){const w=W[lang];[...fam.querySelectorAll('.person')].forEach(e=>e.remove());
+ w.p.forEach((n,me)=>{const d=document.createElement('div');d.className='person';const h=document.createElement('h3');h.textContent=n;const b=document.createElement('ul'),l=document.createElement('ul');l.className='own';
+  const row=(u,a,c,k)=>{const li=document.createElement('li');for(const [t,q] of [[a,''],[c,'num '+k]]){const s=document.createElement('span');s.textContent=t;s.className=q;li.append(s)}if(fresh.includes(me))li.classList.add('fresh');u.append(li)};
+  const o=owed(me);let any=false;o.forEach((v,i)=>{if(v){any=true;v>0?row(b,w.owes(w.p[i]),rs(v),'get'):row(b,w.owe(w.p[i]),rs(-v),'owe')}});if(!any)row(b,w.even,'','even');
+  has[me].slice(-4).reverse().forEach(a=>row(l,w.i[a],rs(acts[a].amt),''));d.append(h,b,l);fam.append(d)});
+ say.textContent=last<0?(lang==='hi'?hi:en).say0:w.said[last]+(has[acts[last].by].length>1&&last<3?w.sum:'')}
+async function act(a){if(busy)return;busy=true;const my=turn,x=acts[a];last=a;has[x.by].push(a);draw([x.by]);
+ const to=x.share.filter(s=>s!==x.by);
+ if(to.length&&!calm){const box=fam.getBoundingClientRect(),c=[...fam.querySelectorAll('.person')].map(e=>{const r=e.getBoundingClientRect();return[r.left-box.left+r.width/2,r.top-box.top]});
+  await Promise.all(to.map(s=>{const e=document.createElement('div');e.className='slip';e.textContent=W[lang].i[a]+' '+rs(x.amt);fam.append(e);const w=e.offsetWidth/2,at=p=>`translate(${c[p][0]-w}px,${c[p][1]}px)`;
+   return e.animate([{transform:at(x.by),opacity:0},{transform:at(x.by),opacity:1,offset:.15},{transform:at(s),opacity:1,offset:.88},{transform:at(s),opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'}).finished.catch(()=>{}).then(()=>e.remove())}))}
+ if(my===turn){to.forEach(s=>has[s].push(a));draw(to)}busy=false}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{touched=true;act(+b.dataset.act)});
+document.getElementById('again').onclick=()=>{touched=true;turn++;has=[[],[],[]];last=-1;draw()};
+let touched=false;
+function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='hi'?hi:en;document.querySelectorAll('[data-t]').forEach(e=>{if(e!==say)e.textContent=d[e.dataset.t]});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));draw();try{localStorage.setItem('fe-lang',l)}catch{}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let first=null;try{first=localStorage.getItem('fe-lang')}catch{}
+setLang(first==='hi'||(!first&&/^hi\b/i.test(navigator.language))?'hi':'en');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!touched)act(0)},700)}},{threshold:.6}).observe(fam);
+// the picture beside the steps follows the step in the middle of the screen
+const stack=document.getElementById('stack'),lis=[...document.querySelectorAll('#walk li')];
+lis.forEach(li=>{const p=document.createElement('div');p.className='phone';p.append(stack.querySelector(`[data-p=${li.dataset.pic}]`).cloneNode(true));p.setAttribute('aria-hidden','true');li.append(p)});
+const mid=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)[...stack.children].forEach(c=>c.classList.toggle('on',c.dataset.p===e.target.dataset.pic))}),{rootMargin:'-49% 0px -50% 0px'});
+lis.forEach(l=>mid.observe(l));
+const thread=document.getElementById('thread'),sew=()=>{const d=document.documentElement,m=d.scrollHeight-innerHeight;thread.setAttribute('y2',Math.round(innerHeight*(.16+.84*(m>0?scrollY/m:1))))};
+addEventListener('scroll',sew,{passive:true});addEventListener('resize',sew);sew();
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('iphone').hidden=false;
+</script>
+</body>
+</html>
