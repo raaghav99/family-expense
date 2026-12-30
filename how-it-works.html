@@ -76,7 +76,7 @@ section{padding:clamp(64px,10vw,128px) var(--pad)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .acts button{font:inherit;text-align:left;line-height:1.35;background:var(--sheet);color:var(--ink);border:2px solid var(--cloth);border-radius:12px;padding:12px 18px;min-height:52px;cursor:pointer}
 .acts button:hover{background:#FBECEE}
-.acts button.plain{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:5px}
+.again{font:inherit;color:inherit;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .say{min-height:3.4em;margin-top:22px;font-size:1.15rem}
 /* steps */
 .steps{background:var(--sheet);border-block:1px solid var(--rule)}
@@ -137,12 +137,55 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
  .acts button{flex:1 1 100%}
 }
 @media(min-width:620px) and (max-width:860px){.feat dl{grid-template-columns:1fr 1fr}}
-@media(max-width:380px){.name span{display:none}.match{padding:12px}}
+@media(max-width:340px){.name span{display:none}}
 @media(max-width:860px){.acts button{padding:9px 14px;min-height:46px}.acts{gap:9px}}
 .reach{position:fixed;inset:auto 0 0 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sheet);border-top:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:1rem;line-height:1.3}
 .reach .btn{margin:0;flex:none;background:var(--cloth);color:#fff}
 @media(min-width:861px){.reach{display:none}}
 @media(max-width:860px){.btn{min-height:52px}#dl{display:block;text-align:center}footer{padding-bottom:96px}}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.match svg{width:92px;height:92px;margin:0 auto 6px;fill:none;stroke:var(--cloth);stroke-width:2.4;stroke-linecap:round}
+.match strong{font-weight:600;font-size:1.3rem;line-height:1.3}
+.match .use{background:var(--cloth);color:#fff;border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:600;font-size:1rem}
+.going{background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px;margin:0 0 18px}
+#install{scroll-margin-top:20px}
+/* phones: swipe sideways instead of scrolling for ever */
+@media(max-width:860px){
+ :root{--spine:14px;--pad:18px}
+ .binding svg{right:0;width:7px}
+ body{font-size:17px}
+ section{padding-block:52px}
+ .cover{padding-top:16px;padding-bottom:0}.idea{padding-bottom:0}
+ .name{white-space:nowrap}.lang button{min-height:48px}
+ .cover .two{padding-top:32px;gap:28px}.cover p{margin:18px 0 24px}
+ .cover .btn{display:flex}.quiet{display:block;text-align:center;padding:12px;margin:4px 0 0;min-height:48px}
+ .btn:active{transform:scale(.98)}
+ .acts,.walk ol{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding-inline:18px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .acts::-webkit-scrollbar,.walk ol::-webkit-scrollbar{display:none}
+ .acts{margin-top:18px;gap:10px}
+ .acts button{flex:0 0 auto;width:min(62vw,250px);min-height:64px;padding:10px 14px;scroll-snap-align:start}
+ .acts button:active,.ask button:active{background:#FBECEE}
+ .family{margin-top:14px;gap:8px;padding-left:20px}.family::before{left:2px}
+ .person{padding:2px 14px 5px;border-top-width:5px;background-image:none}
+ .person h3{line-height:32px;margin:0;font-size:1.1rem}.person li{height:27px;line-height:27px;font-size:1rem}
+ .own li:nth-child(n+2){display:none}
+ .say{margin:16px 0 0;font-size:1.05rem}
+ .again{min-height:48px;padding:8px 0}
+ .walk ol{gap:14px;margin-top:22px;padding-bottom:26px}
+ .walk li{flex:0 0 min(80vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:16px;padding:20px 18px 22px;background:var(--page)}
+ .walk li::before{font-size:2.1rem;margin-bottom:10px}
+ .walk li p{font-size:1rem;margin-bottom:20px}
+ .walk li .phone{width:min(100%,206px);margin:auto auto 0;border-radius:28px;padding:8px;box-shadow:none}
+ .walk li .phone img,.walk li .match{border-radius:21px}
+ .walk li .match{background:var(--sheet)}.walk li .match b{font-size:1.9rem}.walk li .match small{font-size:.9rem;line-height:1.4}.walk li .match strong{font-size:1.05rem}
+ .walk li .match svg{width:66px;height:66px}.walk li .match .use{font-size:.9rem;padding:8px 10px}
+ .feat dl{margin-top:22px}.feat dl div{padding:12px 0 14px;border-top-width:1px}.feat dt{font-size:1.12rem}.feat dd{margin-top:2px;font-size:1rem}
+ .ask button{min-height:50px;padding:10px 16px}.answer{scroll-margin-bottom:92px;padding:18px}
+ .answer svg{width:64px;height:64px}
+ .checked li,.weak li{padding:11px 0;font-size:1rem}
+ .back .small a,footer a{display:inline-block;padding:11px 0}
+ .back li{padding-block:7px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -169,10 +212,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
     <button type="button" data-act="1" data-t="a1">Bela pays the electricity for all, ₹1,200</button>
     <button type="button" data-act="2" data-t="a2">Chetan pays a dinner with Asha, ₹640</button>
     <button type="button" data-act="3" data-t="a3">Asha buys something for herself, ₹500</button>
-    <button type="button" class="plain" id="again" data-t="again">Start again</button>
   </div>
   <div class="family" id="family"></div>
   <p class="say" id="say" aria-live="polite" data-t="say0">Nobody owes anybody anything yet.</p>
+  <button type="button" class="again" id="again" data-t="again">Start again</button>
 </div></section>
 
 <section class="steps"><div class="in"><h2 data-t="howH">From the first tap to a settled month</h2>
@@ -184,7 +227,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
     <li data-pic="statistics"><div><h3 data-t="s5h">See where the money went, and settle</h3><p data-t="s5p">Your own share by category and month. When somebody pays you back, record it and the balance is even again.</p></div></li>
   </ol>
   <div class="stick" aria-hidden="true"><div class="phone"><div class="stack" id="stack">
-    <img data-p="pin" class="on" src="assets/pin.webp" alt="" width="540" height="1072">
+    <div data-p="pin" class="match on"><svg viewBox="0 0 48 48"><path d="M11 32c-.7-2.500-1-5-1-8a14 14 0 0 1 28 0v4"/><path d="M16.500 38c-1.300-3.500-1.800-8-1.800-14a9.300 9.300 0 0 1 18.600 0c0 5-.2 9-1.300 13"/><path d="M22 41c-1.800-5-2.600-10-2.600-17a4.600 4.600 0 0 1 9.200 0c0 6-.4 11-1.800 15.500"/><path d="M24 24c0 4 .2 7 .7 10"/></svg><strong data-t="pAsk">Open with your fingerprint?</strong><small data-t="pHelp">Quicker than the PIN. The PIN keeps working.</small><span class="use" data-t="pUse">Use fingerprint</span></div>
     <div data-p="match" class="match"><small data-t="mBoth">Both phones show</small><b>482 159</b><small data-t="mSame">Same number? Then say yes.</small></div>
     <img data-p="payments" src="assets/payments.webp" alt="" width="540" height="1072" loading="lazy">
     <img data-p="home" src="assets/home.webp" alt="" width="540" height="1072">
@@ -219,8 +262,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
     <a class="btn" id="dl" href="https://github.com/raaghav99/family-expense/releases/latest/download/FamilyExpense.apk" data-t="dl">Download for Android (45 MB)</a>
     <p class="small" data-t="need">Android 8 or newer. The file comes straight from GitHub.</p>
     <p class="small"><a href="https://github.com/raaghav99/family-expense/releases/latest/download/FamilyExpense-old-phones.apk" data-t="old">Does it not install? Take the file for older phones.</a></p>
-  </div><div><h3 data-t="insH">How to install it</h3><ol>
-    <li data-t="i1">Tap the button and wait for the download to finish.</li>
+  </div><div id="install"><p class="going" id="going" role="status" hidden data-t="going">The download has started. When it is finished, tap the message at the top of your screen, or open it in your Downloads folder.</p><h3 data-t="insH">How to install it</h3><ol>
+    <li data-t="i1">Tap the button and wait for the download to finish. Browsers warn about app files that do not come from a store.</li>
     <li data-t="i2">Open the downloaded file.</li>
     <li data-t="i3">Android asks once whether your browser may install apps. Allow it.</li>
     <li data-t="i4">If Google Play Protect asks, that is because the app does not come from the Play Store. You decide whether to go on.</li>
@@ -234,8 +277,8 @@ const hi={idH:'क्या है यह',id1:'ज़्यादातर घ�
 get2:'डाउनलोड',bar:'मुफ़्त, बिना खाते, बिना विज्ञापन',app:'Family Expense',h1:'किसने दिया, किसका हिस्सा, किसे देना है',lead:'पूरे परिवार का एक ही बहीखाता। हर कोई अपने फ़ोन पर लिखता है, और घर पर फ़ोन एक-दूसरे को अपडेट कर देते हैं।',get:'ऐप लें',see:'देखें कैसे चलता है',
 tryH:'एक बार लिखें। हर फ़ोन जान जाए।',tryP:'एक परिवार के तीन फ़ोन। किसी खर्च पर टैप करें और देखें क्या होता है।',say0:'अभी किसी को किसी का कुछ नहीं देना।',a0:'आशा सबके लिए किराना लाई, ₹300',a1:'बेला ने सबका बिजली बिल भरा, ₹1,200',a2:'चेतन ने आशा के साथ खाने का बिल दिया, ₹640',a3:'आशा ने अपने लिए कुछ खरीदा, ₹500',again:'फिर से शुरू करें',
 howH:'पहले टैप से महीने के हिसाब तक',s1h:'पिन और फ़िंगरप्रिंट लगाएँ',s1p:'मोबाइल नंबर या ईमेल लिखें और 4 अंकों का पिन चुनें। इसके बाद एक छूने से ऐप खुलता है।',s2h:'परिवार को जोड़ें',s2p:'वे आपके फ़ोन का कोड स्कैन करते हैं। दोनों फ़ोन पर एक ही नंबर दिखता है, आप हाँ कहते हैं, बस। कोई अपने आप अंदर नहीं आ सकता।',s3h:'खर्च लिखें, या स्क्रीनशॉट शेयर करें',s3p:'रकम लिखें, या Google Pay का स्क्रीनशॉट शेयर करें। ऐप उसे आपके फ़ोन पर ही पढ़ता है, और सेव होने से पहले आप सूची देख लेते हैं।',s4h:'फ़ोन एक-दूसरे को अपडेट करते हैं',s4p:'जब दोनों एक ही वाई-फ़ाई पर हों और ऐप खुला हो, तो नई एंट्री आपस में बाँट लेते हैं। सीधे और एन्क्रिप्टेड, बीच में कोई सर्वर नहीं।',s5h:'देखें पैसा कहाँ गया, और हिसाब चुकाएँ',s5p:'श्रेणी और महीने के हिसाब से आपका अपना हिस्सा। कोई पैसे लौटाए तो लिख दें, हिसाब बराबर।',
-mBoth:'दोनों फ़ोन पर',mSame:'एक ही नंबर है? तो हाँ कहें।',
-dlH:'ऐप लें',ios:'यह ऐप Android फ़ोन के लिए है। इंस्टॉल करने के लिए यह पेज Android फ़ोन पर खोलें।',dl:'Android के लिए डाउनलोड करें (45 MB)',need:'Android 8 या नया। फ़ाइल सीधे GitHub से आती है।',old:'इंस्टॉल नहीं हो रहा? पुराने फ़ोन वाली फ़ाइल लें।',insH:'इंस्टॉल कैसे करें',i1:'बटन दबाएँ और डाउनलोड पूरा होने दें।',i2:'डाउनलोड हुई फ़ाइल खोलें।',i3:'Android एक बार पूछता है कि ब्राउज़र ऐप इंस्टॉल कर सकता है या नहीं। अनुमति दें।',i4:'अगर Google Play Protect पूछे, तो इसलिए कि ऐप Play Store से नहीं आया। आगे बढ़ना है या नहीं, यह आप तय करें।',i5:'Family Expense खोलें, अपना पिन चुनें और पहला खर्च लिखें।',foot:'Family Expense, Android के लिए',all:'GitHub पर सभी संस्करण'};
+pAsk:'फ़िंगरप्रिंट से खोलें?',pHelp:'पिन से जल्दी। पिन भी चलता रहेगा।',pUse:'फ़िंगरप्रिंट लगाएँ',mBoth:'दोनों फ़ोन पर',mSame:'एक ही नंबर है? तो हाँ कहें।',
+dlH:'ऐप लें',ios:'यह ऐप Android फ़ोन के लिए है। इंस्टॉल करने के लिए यह पेज Android फ़ोन पर खोलें।',dl:'Android के लिए डाउनलोड करें (45 MB)',need:'Android 8 या नया। फ़ाइल सीधे GitHub से आती है।',old:'इंस्टॉल नहीं हो रहा? पुराने फ़ोन वाली फ़ाइल लें।',insH:'इंस्टॉल कैसे करें',going:'डाउनलोड शुरू हो गया। पूरा होने पर स्क्रीन के ऊपर आए संदेश पर टैप करें, या उसे Downloads फ़ोल्डर में खोलें।',i1:'बटन दबाएँ और डाउनलोड पूरा होने दें। स्टोर से न आने वाली ऐप फ़ाइल पर ब्राउज़र चेतावनी देता है।',i2:'डाउनलोड हुई फ़ाइल खोलें।',i3:'Android एक बार पूछता है कि ब्राउज़र ऐप इंस्टॉल कर सकता है या नहीं। अनुमति दें।',i4:'अगर Google Play Protect पूछे, तो इसलिए कि ऐप Play Store से नहीं आया। आगे बढ़ना है या नहीं, यह आप तय करें।',i5:'Family Expense खोलें, अपना पिन चुनें और पहला खर्च लिखें।',foot:'Family Expense, Android के लिए',all:'GitHub पर सभी संस्करण'};
 const en={};document.querySelectorAll('[data-t]').forEach(e=>en[e.dataset.t]=e.textContent);
 const A={"en": [["Sees that the app is there. Reads nothing.", "Everything between the phones is encrypted. To come in, someone has to scan the code on your phone, and you have to say yes to the same number on both.", "They can get in the way of updating while they are on your Wi-Fi."], ["Gets nothing new.", "Every phone checks who belongs to the family by itself. New entries of a removed person are refused.", "What was on their phone before stays there."], ["Sees unreadable data.", "The file is locked with your own password. We cannot open it either.", "A short or known password makes it easy. Choose a long one."], ["Sees a lock.", "Nothing is shown before your fingerprint or PIN. Screenshots are blocked and the app hides itself in the list of open apps.", "Somebody who knows or guesses your PIN gets in."], ["Get nothing.", "No account, no advertising, no statistics. The app contacts no address on the internet.", "So we cannot bring your data back for you either."]], "hi": [["देखता है कि ऐप है। पढ़ कुछ नहीं सकता।", "फ़ोनों के बीच सब कुछ एन्क्रिप्टेड है। अंदर आने के लिए आपके फ़ोन का कोड स्कैन करना पड़ता है, और दोनों फ़ोन पर एक ही नंबर देखकर आपको हाँ कहना पड़ता है।", "जब तक वह आपके वाई-फ़ाई पर है, अपडेट में रुकावट डाल सकता है।"], ["उसे नया कुछ नहीं मिलता।", "हर फ़ोन ख़ुद जाँचता है कि परिवार में कौन है। हटाए गए व्यक्ति की नई एंट्री नहीं ली जातीं।", "जो पहले से उसके फ़ोन पर था, वह वहीं रहता है।"], ["उसे कुछ पढ़ने लायक नहीं दिखता।", "फ़ाइल आपके अपने पासवर्ड से बंद है। हम भी उसे नहीं खोल सकते।", "छोटा या जाना-पहचाना पासवर्ड आसानी से टूटता है। लंबा चुनें।"], ["उसे ताला दिखता है।", "फ़िंगरप्रिंट या पिन से पहले कुछ नहीं दिखता। स्क्रीनशॉट बंद हैं, और खुले ऐप की सूची में भी सामग्री छिपी रहती है।", "जिसे आपका पिन पता है या जो उसे बूझ ले, वह अंदर आ जाता है।"], ["उन्हें कुछ नहीं मिलता।", "न खाता, न विज्ञापन, न आँकड़े जमा करना। ऐप इंटरनेट पर किसी पते से बात नहीं करता।", "इसलिए हम भी आपका डेटा वापस नहीं ला सकते।"]]};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,7 +308,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{touched=true;a
 document.getElementById('again').onclick=()=>{touched=true;turn++;has=[[],[],[]];last=-1;draw()};
 let touched=false,who=-1;
 const ans=document.getElementById('answer');
-function tell(i,go){who=i;document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i));A[lang][i].forEach((x,n)=>document.getElementById('a'+(n+1)).textContent=x);if(go&&!calm){ans.classList.remove('shut');void ans.offsetWidth;ans.classList.add('shut')}}
+function tell(i,go){who=i;document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i));A[lang][i].forEach((x,n)=>document.getElementById('a'+(n+1)).textContent=x);if(go&&!calm){ans.classList.remove('shut');void ans.offsetWidth;ans.classList.add('shut')}if(go)ans.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})}
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>tell(+b.dataset.w,true));
 function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='hi'?hi:en;document.querySelectorAll('[data-t]').forEach(e=>{if(e!==say)e.textContent=d[e.dataset.t]});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));draw();tell(who<0?0:who);try{localStorage.setItem('fe-lang',l)}catch{}}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -282,6 +325,10 @@ addEventListener('scroll',sew,{passive:true});addEventListener('resize',sew);sew
 // on a phone the button stays in reach between the cover and the download part
 const reach=document.getElementById('reach'),near=new Set(),hide=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));reach.hidden=near.size>0});
 hide.observe(document.querySelector('.cover .btn'));hide.observe(document.getElementById('download'));
+// on Android the button in reach loads the file at once, then the next step is shown
+const file=document.getElementById('dl'),going=document.getElementById('going');
+if(/Android/.test(navigator.userAgent)){reach.querySelector('a').href=file.href;
+ document.querySelectorAll('a[href$=".apk"]').forEach(a=>a.addEventListener('click',()=>{going.hidden=false;setTimeout(()=>document.getElementById('install').scrollIntoView({behavior:calm?'auto':'smooth'}),400)}))}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('iphone').hidden=false;
 </script>
 </body>
